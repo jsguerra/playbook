@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Communications Playbook — 3D &amp; Illustration</title>
+<style>
+  /* ── Reset & Base ─────────────────────────────────────── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface-alt: #1e1e28;
+    --border: #2a2a38;
+    --accent: #7b5cff;
+    --accent-light: #a78bfa;
+    --accent-glow: rgba(123, 92, 255, .25);
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --sky: #38bdf8;
+    --text: #e4e4ed;
+    --text-muted: #9191a8;
+    --radius: 14px;
+    --transition: .3s cubic-bezier(.4,0,.2,1);
+  }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+
+  /* ── Sidebar Navigation ───────────────────────────────── */
+  .sidebar {
+    position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 32px 0;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform var(--transition);
+  }
+  .sidebar-logo {
+    padding: 0 28px 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .sidebar-logo h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    background: linear-gradient(135deg, var(--accent-light), var(--sky));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sidebar-logo span {
+    font-size: .72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    display: block;
+    margin-top: 4px;
+  }
+  .nav-group { margin-bottom: 8px; }
+  .nav-group-label {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--text-muted);
+    padding: 12px 28px 6px;
+  }
+  .nav-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 28px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: .88rem;
+    border-left: 3px solid transparent;
+    transition: all var(--transition);
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--text);
+    background: rgba(123,92,255,.06);
+    border-left-color: var(--accent);
+  }
+  .nav-link .icon { font-size: 1rem; width: 22px; text-align: center; }
+
+  /* ── Main Content ─────────────────────────────────────── */
+  .main { margin-left: 280px; padding: 48px 56px 120px; max-width: 1040px; }
+
+  /* ── Hero ──────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    border-radius: var(--radius);
+    padding: 72px 56px;
+    background: linear-gradient(135deg, #1a103a 0%, #0e0e12 50%, #0c1a2c 100%);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 56px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 30%, var(--accent-glow), transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(56,189,248,.12), transparent 50%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(123,92,255,.15);
+    color: var(--accent-light);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, var(--accent-light), var(--sky));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    position: relative;
+  }
+
+  /* ── Section ──────────────────────────────────────────── */
+  .section { margin-bottom: 64px; scroll-margin-top: 32px; }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .section-icon.purple { background: rgba(123,92,255,.15); }
+  .section-icon.green  { background: rgba(52,211,153,.15); }
+  .section-icon.amber  { background: rgba(251,191,36,.15); }
+  .section-icon.rose   { background: rgba(251,113,133,.15); }
+  .section-icon.sky    { background: rgba(56,189,248,.15); }
+  .section-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .section-header p { font-size: .85rem; color: var(--text-muted); }
+
+  /* ── Cards ────────────────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all var(--transition);
+  }
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 24px var(--accent-glow);
+    transform: translateY(-2px);
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: .65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+  }
+  .tag-3d       { background: rgba(123,92,255,.15); color: var(--accent-light); }
+  .tag-illust   { background: rgba(52,211,153,.15); color: var(--green); }
+  .tag-motion   { background: rgba(56,189,248,.15); color: var(--sky); }
+  .tag-process  { background: rgba(251,191,36,.15); color: var(--amber); }
+  .tag-brand    { background: rgba(251,113,133,.15); color: var(--rose); }
+  .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+  .card p  { font-size: .88rem; color: var(--text-muted); }
+
+  /* ── Table ────────────────────────────────────────────── */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th {
+    text-align: left;
+    padding: 14px 20px;
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(123,92,255,.03); }
+
+  /* ── Checklist ────────────────────────────────────────── */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .9rem;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: grid; place-items: center;
+    font-size: .7rem; color: transparent;
+  }
+  .check-box.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ── Color Palette ────────────────────────────────────── */
+  .palette-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .swatch {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch-label {
+    font-size: .62rem;
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ── Flow Diagram ─────────────────────────────────────── */
+  .flow {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+  .flow-step {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: .82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all var(--transition);
+  }
+  .flow-step:hover { border-color: var(--accent); }
+  .flow-arrow { color: var(--text-muted); font-size: .9rem; }
+
+  /* ── Callout ──────────────────────────────────────────── */
+  .callout {
+    display: flex; gap: 16px;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: .9rem;
+  }
+  .callout.tip   { border-left-color: var(--green); }
+  .callout.warn  { border-left-color: var(--amber); }
+  .callout-icon  { font-size: 1.2rem; flex-shrink: 0; }
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  /* ── Principles Grid ──────────────────────────────────── */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .principle {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  .principle:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+  .principle-num {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-light), var(--sky));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .principle h4 { font-size: .95rem; font-weight: 600; margin-bottom: 6px; }
+  .principle p  { font-size: .8rem; color: var(--text-muted); }
+
+  /* ── DOs and DON'Ts ───────────────────────────────────── */
+  .dos-donts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .do-col, .dont-col {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+  .do-col   { border-top: 3px solid var(--green); }
+  .dont-col { border-top: 3px solid var(--rose); }
+  .do-col h4, .dont-col h4 { font-size: .95rem; margin-bottom: 14px; }
+  .do-col li, .dont-col li {
+    font-size: .88rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    list-style: none;
+    padding-left: 20px;
+    position: relative;
+  }
+  .do-col li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  .dont-col li::before { content: '✗'; position: absolute; left: 0; color: var(--rose); font-weight: 700; }
+
+  /* ── Spec Table ───────────────────────────────────────── */
+  .spec-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: .7rem;
+    font-weight: 600;
+    border-radius: 50px;
+  }
+  .spec-required { background: rgba(251,113,133,.15); color: var(--rose); }
+  .spec-optional { background: rgba(52,211,153,.15); color: var(--green); }
+
+  /* ── Accordion ────────────────────────────────────────── */
+  details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    transition: all var(--transition);
+  }
+  details[open] { border-color: var(--accent); }
+  summary {
+    padding: 16px 24px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: .95rem;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  summary::after { content: '＋'; font-size: 1.1rem; color: var(--text-muted); }
+  details[open] summary::after { content: '−'; }
+  details .detail-body { padding: 0 24px 20px; font-size: .88rem; color: var(--text-muted); line-height: 1.8; }
+
+  /* ── Mobile Toggle ────────────────────────────────────── */
+  .menu-toggle {
+    display: none;
+    position: fixed; top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  /* ── Responsive ───────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .menu-toggle { display: grid; place-items: center; }
+    .main { margin-left: 0; padding: 32px 20px 100px; }
+    .hero { padding: 48px 28px; }
+    .hero h1 { font-size: 1.8rem; }
+    .dos-donts { grid-template-columns: 1fr; }
+  }
+
+  /* ── Print ────────────────────────────────────────────── */
+  @media print {
+    .sidebar, .menu-toggle { display: none; }
+    .main { margin-left: 0; padding: 0; }
+    .card:hover { transform: none; box-shadow: none; }
+    body { background: #fff; color: #111; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mobile Toggle -->
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<!-- ─── Sidebar ───────────────────────────────────────── -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h2>VisComm Playbook</h2>
+    <span>3D &amp; Illustration</span>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Foundation</div>
+    <a class="nav-link active" href="#intro"><span class="icon">📖</span> Introduction</a>
+    <a class="nav-link" href="#principles"><span class="icon">💎</span> Design Principles</a>
+    <a class="nav-link" href="#brand-system"><span class="icon">🎨</span> Brand &amp; Color System</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">3D Production</div>
+    <a class="nav-link" href="#3d-pipeline"><span class="icon">🔧</span> 3D Pipeline</a>
+    <a class="nav-link" href="#3d-standards"><span class="icon">📐</span> Modeling Standards</a>
+    <a class="nav-link" href="#lighting-rendering"><span class="icon">💡</span> Lighting &amp; Rendering</a>
+    <a class="nav-link" href="#3d-formats"><span class="icon">📦</span> File Formats &amp; Export</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Illustration</div>
+    <a class="nav-link" href="#illustration-style"><span class="icon">✏️</span> Style Guide</a>
+    <a class="nav-link" href="#illustration-workflow"><span class="icon">🖌️</span> Workflow</a>
+    <a class="nav-link" href="#illustration-dos-donts"><span class="icon">⚖️</span> Do's &amp; Don'ts</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Process</div>
+    <a class="nav-link" href="#creative-brief"><span class="icon">📋</span> Creative Brief</a>
+    <a class="nav-link" href="#review-feedback"><span class="icon">🔄</span> Review &amp; Feedback</a>
+    <a class="nav-link" href="#asset-management"><span class="icon">🗂️</span> Asset Management</a>
+    <a class="nav-link" href="#delivery-specs"><span class="icon">🚀</span> Delivery Specs</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Reference</div>
+    <a class="nav-link" href="#tooling"><span class="icon">⚙️</span> Tooling &amp; Stack</a>
+    <a class="nav-link" href="#qa-checklist"><span class="icon">✅</span> QA Checklist</a>
+    <a class="nav-link" href="#glossary"><span class="icon">📚</span> Glossary</a>
+  </div>
+</nav>
+
+<!-- ─── Main Content ──────────────────────────────────── -->
+<main class="main">
+
+  <!-- Hero -->
+  <section class="hero" id="intro">
+    <div class="hero-badge">Visual Communications Team</div>
+    <h1>Designer Playbook<br><span class="gradient">3D &amp; Illustration</span></h1>
+    <p>The definitive guide for creating cohesive, high-quality 3D and illustration assets. This playbook ensures every team member produces work that is on-brand, production-ready, and built to scale.</p>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- DESIGN PRINCIPLES                                  -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="principles">
+    <div class="section-header">
+      <div class="section-icon purple">💎</div>
+      <div>
+        <h2>Design Principles</h2>
+        <p>The creative North Star for every decision</p>
+      </div>
+    </div>
+
+    <div class="principles-grid">
+      <div class="principle">
+        <div class="principle-num">01</div>
+        <h4>Clarity Over Complexity</h4>
+        <p>Every visual should communicate its idea within the first 3 seconds. Remove what doesn't serve the message.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">02</div>
+        <h4>Dimensional Consistency</h4>
+        <p>3D and 2D assets live in the same brand universe. Match perspective, lighting temperature, and scale language.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">03</div>
+        <h4>Purposeful Detail</h4>
+        <p>Detail should guide the eye, not overwhelm it. Use fidelity strategically — hero areas get more, supporting areas get less.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">04</div>
+        <h4>Systematic Flexibility</h4>
+        <p>Build modular components that can be recombined. A rigid system breaks; a flexible system scales.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">05</div>
+        <h4>Craft &amp; Finish</h4>
+        <p>The last 10% matters most. Clean edges, proper anti-aliasing, correct color profiles. Sweat the small stuff.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- BRAND & COLOR SYSTEM                               -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="brand-system">
+    <div class="section-header">
+      <div class="section-icon rose">🎨</div>
+      <div>
+        <h2>Brand &amp; Color System</h2>
+        <p>Shared palette across 3D materials, illustrations, and UI</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:.95rem;margin-bottom:12px;">Primary Palette</h3>
+    <div class="palette-row">
+      <div>
+        <div class="swatch" style="background:#7b5cff;" title="#7B5CFF"></div>
+        <div class="swatch-label">Violet<br>#7B5CFF</div>
+      </div>
+      <div>
+        <div class="swatch" style="background:#38bdf8;" title="#38BDF8"></div>
+        <div class="swatch-label">Sky<br>#38BDF8</div>
+      </div>
+      <div>
+        <div class="swatch" style="background:#0e0e12;" title="#0E0E12"></div>
+        <div class="swatch-label">Deep Dark<br>#0E0E12</div>
+      </div>
+      <div>
+        <div class="swatch" style="background:#e4e4ed;" title="#E4E4ED"></div>
+        <div class="swatch-label">Light<br>#E4E4ED</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:.95rem;margin:20px 0 12px;">Semantic Palette</h3>
+    <div class="palette-row">
+      <div>
+        <div class="swatch" style="background:#34d399;" title="#34D399"></div>
+        <div class="swatch-label">Success<br>#34D399</div>
+      </div>
+      <div>
+        <div class="swatch" style="background:#fbbf24;" title="#FBBF24"></div>
+        <div class="swatch-label">Warning<br>#FBBF24</div>
+      </div>
+      <div>
+        <div class="swatch" style="background:#fb7185;" title="#FB7185"></div>
+        <div class="swatch-label">Accent<br>#FB7185</div>
+      </div>
+      <div>
+        <div class="swatch" style="background:#818cf8;" title="#818CF8"></div>
+        <div class="swatch-label">Info<br>#818CF8</div>
+      </div>
+    </div>
+
+    <div class="callout tip" style="margin-top:24px;">
+      <span class="callout-icon">🎯</span>
+      <div>
+        <strong>Color in 3D vs. 2D</strong>
+        Apply brand colors as albedo base values in PBR materials. In illustration, use the hex values directly. Both outputs should feel like the same brand when placed side by side.
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- 3D PIPELINE                                        -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="3d-pipeline">
+    <div class="section-header">
+      <div class="section-icon sky">🔧</div>
+      <div>
+        <h2>3D Production Pipeline</h2>
+        <p>End-to-end workflow from concept to final render</p>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">📋 Brief</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">🎨 Concept</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">📐 Blockout</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">🔶 Modeling</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">🖌️ Texturing</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">💡 Lighting</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">📸 Rendering</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">✨ Compositing</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">✅ QA</div>
+    </div>
+
+    <div class="callout" style="margin-top:20px;">
+      <span class="callout-icon">💡</span>
+      <div>
+        <strong>Gate Reviews</strong>
+        Each stage requires a visual sign-off before progressing. Post WIP shots in the team channel (<code>#viscomm-review</code>) and tag your Art Director. No stage should be skipped.
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- 3D STANDARDS                                       -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="3d-standards">
+    <div class="section-header">
+      <div class="section-icon purple">📐</div>
+      <div>
+        <h2>3D Modeling Standards</h2>
+        <p>Technical requirements for production-ready geometry</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag tag-3d">Geometry</span>
+        <h3>Topology</h3>
+        <p>Use quads wherever possible. Avoid n-gons and tris in deformable areas. Keep edge flow following the natural contours of the object for clean subdivision.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-3d">Geometry</span>
+        <h3>Poly Budget</h3>
+        <p><strong>Hero assets:</strong> up to 150K tris. <strong>Secondary:</strong> 20–50K tris. <strong>Background:</strong> under 10K tris. Always provide LODs for real-time uses.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-3d">Texturing</span>
+        <h3>UV Layout</h3>
+        <p>Texel density must be consistent across all visible surfaces. Aim for 10.24 px/cm at 4K resolution. No overlapping UVs except for tiling elements on UDIM 1002+.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-3d">Texturing</span>
+        <h3>PBR Materials</h3>
+        <p>Follow metallic/roughness workflow. Use Substance Painter or equivalent. All textures: <strong>Base Color, Normal, Roughness, Metallic, AO</strong>. Export at 4096×4096 in EXR or PNG.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-3d">Organization</span>
+        <h3>Scene Hierarchy</h3>
+        <p>Name objects using <code>Category_ObjectName_Variant_LOD</code>. Group by logical sets. Freeze transforms and delete history before handoff.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-3d">Organization</span>
+        <h3>Scale &amp; Units</h3>
+        <p>All scenes in <strong>centimeters</strong>. Real-world scale is mandatory. A standard coffee cup = 9.5 cm tall reference. Verify scale against reference grid.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- LIGHTING & RENDERING                               -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="lighting-rendering">
+    <div class="section-header">
+      <div class="section-icon amber">💡</div>
+      <div>
+        <h2>Lighting &amp; Rendering</h2>
+        <p>Creating the signature look</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag tag-3d">Lighting</span>
+        <h3>Three-Point Base</h3>
+        <p>Start every scene with a classic three-point setup (key, fill, rim). Key light at 45° is our default. Adjust for creative intent but document deviations.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-3d">Lighting</span>
+        <h3>Color Temperature</h3>
+        <p><strong>Key:</strong> 5500–6000K (neutral daylight). <strong>Fill:</strong> 7000K (cool). <strong>Rim:</strong> Brand Violet or Sky tinted. This creates the signature dimensional pop.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-3d">Rendering</span>
+        <h3>Render Settings</h3>
+        <p>Path-traced at 2048 samples minimum. Denoise with Intel OIDN or OptiX. Output as 32-bit EXR for compositing, 16-bit PNG for direct use.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-3d">Rendering</span>
+        <h3>Camera Standards</h3>
+        <p>Default focal length: <strong>50mm</strong>. Product shots: <strong>85mm</strong>. Environmental: <strong>24–35mm</strong>. Depth of field should be subtle — f/4 to f/8 range.</p>
+      </div>
+    </div>
+
+    <div class="callout warn" style="margin-top:20px;">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        <strong>HDRI Licensing</strong>
+        Only use HDRI maps from approved sources (Poly Haven, internal library). Do not download from unverified sites. Log all HDRIs used in the project manifest.
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- 3D FILE FORMATS & EXPORT                           -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="3d-formats">
+    <div class="section-header">
+      <div class="section-icon green">📦</div>
+      <div>
+        <h2>File Formats &amp; Export</h2>
+        <p>Standard formats for handoff and archival</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Format</th>
+            <th>Use Case</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>.blend / .mb</strong></td>
+            <td>Working files (Blender / Maya)</td>
+            <td>Always save with packed textures. Include a <code>_working</code> suffix.</td>
+          </tr>
+          <tr>
+            <td><strong>.fbx</strong></td>
+            <td>Inter-app exchange, animation</td>
+            <td>FBX 2020 binary. Embed media. Y-up orientation.</td>
+          </tr>
+          <tr>
+            <td><strong>.glTF / .glb</strong></td>
+            <td>Web, real-time, AR</td>
+            <td>Draco compressed. Keep under 10 MB for web. Use glTF Validator.</td>
+          </tr>
+          <tr>
+            <td><strong>.usd / .usdz</strong></td>
+            <td>Apple AR, pipeline interchange</td>
+            <td>Validate with usdchecker. Materials auto-convert if authored in PBR.</td>
+          </tr>
+          <tr>
+            <td><strong>.exr</strong></td>
+            <td>Rendered frames, compositing</td>
+            <td>32-bit float. Multi-layer with AOVs (diffuse, specular, depth, normals).</td>
+          </tr>
+          <tr>
+            <td><strong>.png</strong></td>
+            <td>Final delivery (web, print)</td>
+            <td>sRGB color profile. 8-bit for web, 16-bit for print.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- ILLUSTRATION STYLE GUIDE                           -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="illustration-style">
+    <div class="section-header">
+      <div class="section-icon green">✏️</div>
+      <div>
+        <h2>Illustration Style Guide</h2>
+        <p>Maintaining a unified visual language across all 2D work</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag tag-illust">Line Work</span>
+        <h3>Stroke Weight</h3>
+        <p><strong>Primary outlines:</strong> 3–4px. <strong>Secondary details:</strong> 1.5–2px. <strong>Micro details:</strong> 0.75–1px. Maintain relative ratios when scaling.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-illust">Line Work</span>
+        <h3>Corner Radius</h3>
+        <p>Rounded corners on all geometric shapes. Default radius: <strong>4px–8px</strong> (relative to element size). Avoid hard 90° corners unless stylistically intentional.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-illust">Color</span>
+        <h3>Shading Approach</h3>
+        <p>Flat color base with 1–2 shadow layers using multiply blend at 10–20% opacity. Light source consistent with 3D key light direction (upper-left default).</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-illust">Color</span>
+        <h3>Gradient Usage</h3>
+        <p>Subtle gradients only for depth cues and backgrounds. Max 2 color stops. Avoid banding — use noise texture overlay at 2–4% for large gradient areas.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-illust">Composition</span>
+        <h3>Human Figures</h3>
+        <p>Use the approved character library. Proportions: <strong>7.5 heads tall</strong>. Stylized but anatomically grounded. Always represent diverse body types and skin tones.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-illust">Composition</span>
+        <h3>Icon &amp; Spot Illustrations</h3>
+        <p>Work on a <strong>64×64px</strong> grid for icons, <strong>256×256px</strong> for spots. Center-weighted compositions. 8px padding minimum from art to bounding box.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- ILLUSTRATION WORKFLOW                              -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="illustration-workflow">
+    <div class="section-header">
+      <div class="section-icon sky">🖌️</div>
+      <div>
+        <h2>Illustration Workflow</h2>
+        <p>From sketch to final asset</p>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">📋 Brief</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">🔍 Research</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">✏️ Thumbnails</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">📐 Rough Sketch</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">✅ AD Approval</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">🎨 Color Comp</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">🖌️ Final Art</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">📦 Export</div>
+    </div>
+
+    <div class="callout" style="margin-top:20px;">
+      <span class="callout-icon">📌</span>
+      <div>
+        <strong>Thumbnail Rule</strong>
+        Always start with at least 3 thumbnail directions. Present them together as a single image strip. The AD picks the direction — don't refine before sign-off.
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <h3 style="font-size:1rem;margin-bottom:12px;">Layer Organization (Illustrator / Figma / Photoshop)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer Name</th><th>Contents</th><th>Color Label</th></tr></thead>
+          <tbody>
+            <tr><td><strong>_EXPORT</strong></td><td>Flattened artboard for export</td><td>🟢 Green</td></tr>
+            <tr><td><strong>FG</strong></td><td>Foreground elements, characters</td><td>🔵 Blue</td></tr>
+            <tr><td><strong>MG</strong></td><td>Midground, primary objects</td><td>🟣 Purple</td></tr>
+            <tr><td><strong>BG</strong></td><td>Background, environment</td><td>🟠 Orange</td></tr>
+            <tr><td><strong>_GUIDES</strong></td><td>Grids, margins, notes (hidden on export)</td><td>⚫ Gray</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- ILLUSTRATION DOs & DON'Ts                         -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="illustration-dos-donts">
+    <div class="section-header">
+      <div class="section-icon amber">⚖️</div>
+      <div>
+        <h2>Illustration Do's &amp; Don'ts</h2>
+        <p>Common patterns to follow and traps to avoid</p>
+      </div>
+    </div>
+
+    <div class="dos-donts">
+      <div class="do-col">
+        <h4>✅ Do</h4>
+        <ul>
+          <li>Use the brand palette as your starting point</li>
+          <li>Keep light sources consistent with 3D renders</li>
+          <li>Show 3 thumbnail options before refining</li>
+          <li>Name and organize all layers before handoff</li>
+          <li>Provide SVG + PNG at 1×, 2×, 3× for UI assets</li>
+          <li>Use the approved character and icon libraries</li>
+          <li>Add a noise texture overlay to large flat areas</li>
+          <li>Test illustrations at smallest intended display size</li>
+        </ul>
+      </div>
+      <div class="dont-col">
+        <h4>🚫 Don't</h4>
+        <ul>
+          <li>Introduce colors outside the brand system without approval</li>
+          <li>Use heavy drop shadows or dated gradients (2010-style)</li>
+          <li>Skip the rough sketch approval gate</li>
+          <li>Leave unnamed layers ("Layer 1", "Layer 1 copy")</li>
+          <li>Deliver rasterized assets without a vector source</li>
+          <li>Stretch, skew, or disproportionally scale characters</li>
+          <li>Use stock illustrations verbatim — always customize</li>
+          <li>Ignore accessibility contrast requirements (4.5:1 minimum)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- CREATIVE BRIEF TEMPLATE                            -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="creative-brief">
+    <div class="section-header">
+      <div class="section-icon rose">📋</div>
+      <div>
+        <h2>Creative Brief Template</h2>
+        <p>Standard intake form for all 3D &amp; illustration requests</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Description</th>
+            <th>Required</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Project Name</strong></td>
+            <td>Short descriptive title for the asset or campaign</td>
+            <td><span class="spec-badge spec-required">Required</span></td>
+          </tr>
+          <tr>
+            <td><strong>Asset Type</strong></td>
+            <td>3D Render / Illustration / Icon set / Motion / Mixed</td>
+            <td><span class="spec-badge spec-required">Required</span></td>
+          </tr>
+          <tr>
+            <td><strong>Objective</strong></td>
+            <td>What problem does this visual solve? What should the viewer feel or do?</td>
+            <td><span class="spec-badge spec-required">Required</span></td>
+          </tr>
+          <tr>
+            <td><strong>Target Platform</strong></td>
+            <td>Web / Mobile / Print / Social / AR / Presentation</td>
+            <td><span class="spec-badge spec-required">Required</span></td>
+          </tr>
+          <tr>
+            <td><strong>Dimensions</strong></td>
+            <td>Width × Height in px or mm. Include aspect ratio if flexible.</td>
+            <td><span class="spec-badge spec-required">Required</span></td>
+          </tr>
+          <tr>
+            <td><strong>Copy / Content</strong></td>
+            <td>Headlines, body text, CTAs that accompany the visual</td>
+            <td><span class="spec-badge spec-optional">Optional</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mood / References</strong></td>
+            <td>Links to inspiration, mood boards, or similar work</td>
+            <td><span class="spec-badge spec-required">Required</span></td>
+          </tr>
+          <tr>
+            <td><strong>Deadline</strong></td>
+            <td>Final delivery date + interim review dates</td>
+            <td><span class="spec-badge spec-required">Required</span></td>
+          </tr>
+          <tr>
+            <td><strong>Stakeholders</strong></td>
+            <td>Who approves? List names and roles.</td>
+            <td><span class="spec-badge spec-required">Required</span></td>
+          </tr>
+          <tr>
+            <td><strong>Animation Needed</strong></td>
+            <td>Static / Looping GIF / Video / Interactive</td>
+            <td><span class="spec-badge spec-optional">Optional</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- REVIEW & FEEDBACK                                  -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="review-feedback">
+    <div class="section-header">
+      <div class="section-icon sky">🔄</div>
+      <div>
+        <h2>Review &amp; Feedback Process</h2>
+        <p>Structured critique for faster, better iterations</p>
+      </div>
+    </div>
+
+    <div class="card-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="card">
+        <span class="card-tag tag-process">Giving Feedback</span>
+        <h3>The SBI Model</h3>
+        <p><strong>Situation:</strong> Where/when does this appear?<br>
+        <strong>Behavior:</strong> What specifically works or doesn't?<br>
+        <strong>Impact:</strong> What effect does it have on the viewer/user?<br><br>
+        Example: <em>"On the hero banner (S), the shadow direction conflicts with the key light (B), which makes the object feel disconnected from the scene (I)."</em></p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-process">Receiving Feedback</span>
+        <h3>Response Protocol</h3>
+        <p>1. <strong>Acknowledge</strong> — confirm you understand the note<br>
+        2. <strong>Clarify</strong> — ask questions if the intent is unclear<br>
+        3. <strong>Plan</strong> — state what you'll change and the timeline<br>
+        4. <strong>Update</strong> — post the revision with a before/after<br><br>
+        Never take critique personally. The work is the work.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1rem;margin:28px 0 12px;">Review Rounds</h3>
+    <div class="flow">
+      <div class="flow-step">R1: Concept Direction</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">R2: Refined Comp</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">R3: Final Polish</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">Sign-Off ✅</div>
+    </div>
+
+    <div class="callout warn" style="margin-top:20px;">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        <strong>Scope Creep Rule</strong>
+        If feedback introduces a fundamentally new direction after R2, it requires a new creative brief. Protect your team's time and process.
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- ASSET MANAGEMENT                                   -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="asset-management">
+    <div class="section-header">
+      <div class="section-icon purple">🗂️</div>
+      <div>
+        <h2>Asset Management</h2>
+        <p>Naming, versioning, and storage conventions</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1rem;margin-bottom:12px;">File Naming Convention</h3>
+    <div class="card" style="margin-bottom:20px;font-family:monospace;font-size:.88rem;line-height:2;background:var(--surface-alt);">
+      <code style="color:var(--accent-light);">[Project]_[AssetType]_[Descriptor]_[Version].[ext]</code><br>
+      <span style="color:var(--text-muted);">Examples:</span><br>
+      <code>LaunchQ3_3D_HeroPhone_v02.blend</code><br>
+      <code>LaunchQ3_Illust_TeamCollab_v01.ai</code><br>
+      <code>LaunchQ3_Icon_Settings_v03.svg</code>
+    </div>
+
+    <h3 style="font-size:1rem;margin-bottom:12px;">Folder Structure</h3>
+    <div class="card" style="font-family:monospace;font-size:.82rem;line-height:2.2;background:var(--surface-alt);">
+      <code style="color:var(--green);">📁 ProjectName/</code><br>
+      <code style="color:var(--text-muted);">&nbsp;&nbsp;├── 📁 00_Brief/</code> — Creative brief, references, mood boards<br>
+      <code style="color:var(--text-muted);">&nbsp;&nbsp;├── 📁 01_Concepts/</code> — Sketches, thumbnails, explorations<br>
+      <code style="color:var(--text-muted);">&nbsp;&nbsp;├── 📁 02_WIP/</code> — In-progress working files<br>
+      <code style="color:var(--text-muted);">&nbsp;&nbsp;├── 📁 03_Review/</code> — Flattened review exports per round<br>
+      <code style="color:var(--text-muted);">&nbsp;&nbsp;├── 📁 04_Final/</code> — Approved deliverables<br>
+      <code style="color:var(--text-muted);">&nbsp;&nbsp;├── 📁 05_Source/</code> — Editable source files (AI, PSD, BLEND)<br>
+      <code style="color:var(--text-muted);">&nbsp;&nbsp;└── 📁 06_Archive/</code> — Deprecated versions, old rounds
+    </div>
+
+    <div class="callout tip" style="margin-top:20px;">
+      <span class="callout-icon">💾</span>
+      <div>
+        <strong>Version Control</strong>
+        Increment the <code>_v##</code> suffix with every save-to-review. Never overwrite a previous version. The <code>04_Final</code> folder should only contain the approved, final version.
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- DELIVERY SPECIFICATIONS                            -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="delivery-specs">
+    <div class="section-header">
+      <div class="section-icon green">🚀</div>
+      <div>
+        <h2>Delivery Specifications</h2>
+        <p>Output requirements by channel</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Format</th>
+            <th>Color Profile</th>
+            <th>Resolution</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Web (Marketing)</strong></td>
+            <td>WebP / PNG</td>
+            <td>sRGB</td>
+            <td>2× display (e.g. 2400×1600)</td>
+            <td>Max 500 KB per image. Use squoosh.app for compression.</td>
+          </tr>
+          <tr>
+            <td><strong>Social Media</strong></td>
+            <td>PNG / MP4</td>
+            <td>sRGB</td>
+            <td>Platform-specific (see social matrix)</td>
+            <td>Include safe area templates for text overlays.</td>
+          </tr>
+          <tr>
+            <td><strong>Print</strong></td>
+            <td>TIFF / PDF</td>
+            <td>CMYK (Fogra39)</td>
+            <td>300 DPI at final print size</td>
+            <td>3mm bleed. Embed fonts or outline all text.</td>
+          </tr>
+          <tr>
+            <td><strong>Presentation</strong></td>
+            <td>PNG</td>
+            <td>sRGB</td>
+            <td>1920×1080 or 3840×2160</td>
+            <td>Transparent BG where applicable.</td>
+          </tr>
+          <tr>
+            <td><strong>Product UI</strong></td>
+            <td>SVG / PNG</td>
+            <td>sRGB</td>
+            <td>1×, 2×, 3×</td>
+            <td>SVG preferred. Optimize with SVGO. Test dark/light mode.</td>
+          </tr>
+          <tr>
+            <td><strong>AR / Real-Time</strong></td>
+            <td>glTF / USDZ</td>
+            <td>Linear (auto-converted)</td>
+            <td>N/A</td>
+            <td>Under 10 MB. Test on target devices before delivery.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- TOOLING & STACK                                    -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="tooling">
+    <div class="section-header">
+      <div class="section-icon amber">⚙️</div>
+      <div>
+        <h2>Tooling &amp; Software Stack</h2>
+        <p>Approved tools and their roles in the pipeline</p>
+      </div>
+    </div>
+
+    <div class="card-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="card">
+        <span class="card-tag tag-3d">3D</span>
+        <h3>3D Production</h3>
+        <ul style="list-style:none;font-size:.88rem;color:var(--text-muted);line-height:2;">
+          <li>🔶 <strong>Blender</strong> — Modeling, sculpting, rendering</li>
+          <li>🎨 <strong>Substance Painter</strong> — PBR texturing</li>
+          <li>📐 <strong>Substance Designer</strong> — Procedural materials</li>
+          <li>🌐 <strong>Three.js / Spline</strong> — Web 3D &amp; interactive</li>
+          <li>🎬 <strong>Cinema 4D</strong> — Motion &amp; broadcast 3D</li>
+          <li>📸 <strong>Marmoset Toolbag</strong> — Real-time preview &amp; baking</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-illust">Illustration</span>
+        <h3>Illustration &amp; 2D</h3>
+        <ul style="list-style:none;font-size:.88rem;color:var(--text-muted);line-height:2;">
+          <li>✏️ <strong>Adobe Illustrator</strong> — Vector illustration</li>
+          <li>🖌️ <strong>Adobe Photoshop</strong> — Raster compositing</li>
+          <li>🎨 <strong>Figma</strong> — UI assets &amp; design systems</li>
+          <li>📱 <strong>Procreate</strong> — Sketching &amp; concepts</li>
+          <li>🔠 <strong>After Effects</strong> — Animated illustrations</li>
+          <li>📦 <strong>Lottie</strong> — Lightweight web animations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <span class="card-tag tag-process">Collaboration</span>
+      <h3>Project &amp; Collaboration Tools</h3>
+      <ul style="list-style:none;font-size:.88rem;color:var(--text-muted);line-height:2;columns:2;">
+        <li>📋 <strong>Notion / Jira</strong> — Task tracking</li>
+        <li>💬 <strong>Slack</strong> — Communication</li>
+        <li>☁️ <strong>Google Drive / Dropbox</strong> — File storage</li>
+        <li>🎨 <strong>Figma</strong> — Design reviews &amp; handoff</li>
+        <li>🔄 <strong>Frame.io</strong> — Video/animation review</li>
+        <li>📊 <strong>Miro</strong> — Mood boards &amp; brainstorming</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- QA CHECKLIST                                       -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="qa-checklist">
+    <div class="section-header">
+      <div class="section-icon green">✅</div>
+      <div>
+        <h2>QA Checklist</h2>
+        <p>Run through before every handoff — click to check off items</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1rem;margin-bottom:12px;">3D Asset Checklist</h3>
+    <div class="checklist" style="margin-bottom:20px;">
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Geometry is clean: no n-gons, no flipped normals, no overlapping verts</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Scene is at correct scale (centimeters, real-world dimensions)</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>UV seams are hidden and texel density is consistent</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>All PBR texture maps are present and correctly packed</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Objects follow naming convention: <code>Category_Object_Variant_LOD</code></span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Transforms frozen, history deleted</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Render passes exported as multi-layer EXR</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Final render matches approved color palette</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>File versioned and placed in correct project folder</span></div>
+    </div>
+
+    <h3 style="font-size:1rem;margin-bottom:12px;">Illustration Checklist</h3>
+    <div class="checklist">
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Colors match brand palette (use eyedropper to verify)</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Light direction consistent across all elements</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Layers are properly named and organized per convention</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Provided in all required formats (SVG, PNG @1×/2×/3×)</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Text is outlined / rasterized for delivery files</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Meets accessibility contrast ratios (4.5:1 minimum)</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Tested at smallest intended display size — detail still reads</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Vector paths optimized (no unnecessary anchor points)</span></div>
+      <div class="checklist-item"><div class="check-box" onclick="this.classList.toggle('checked')">✓</div><span>Correct color profile embedded (sRGB for screen, CMYK for print)</span></div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────── -->
+  <!-- GLOSSARY                                           -->
+  <!-- ────────────────────────────────────────────────── -->
+  <section class="section" id="glossary">
+    <div class="section-header">
+      <div class="section-icon purple">📚</div>
+      <div>
+        <h2>Glossary</h2>
+        <p>Quick reference for shared terminology</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>PBR (Physically Based Rendering)</summary>
+      <div class="detail-body">A shading model that simulates how light interacts with surfaces in the real world. Uses maps like Base Color, Metallic, Roughness, and Normal to define material properties. Industry standard for realistic 3D.</div>
+    </details>
+    <details>
+      <summary>HDRI (High Dynamic Range Image)</summary>
+      <div class="detail-body">A 360° panoramic image storing a wide range of luminance values. Used as environment lighting in 3D scenes to create realistic reflections and ambient light.</div>
+    </details>
+    <details>
+      <summary>UDIM</summary>
+      <div class="detail-body">A UV mapping convention that allows textures to span multiple UV tiles. Each tile is identified by a four-digit number (1001, 1002, etc.). Used for high-detail assets that need more texture resolution than a single UV space provides.</div>
+    </details>
+    <details>
+      <summary>LOD (Level of Detail)</summary>
+      <div class="detail-body">Multiple versions of a 3D model at decreasing polygon counts. LOD0 is highest detail (close-up), LOD1/2/3 are progressively simplified for medium and far distances. Critical for real-time performance.</div>
+    </details>
+    <details>
+      <summary>Texel Density</summary>
+      <div class="detail-body">The number of texture pixels per unit of 3D surface area. Consistent texel density means objects at the same distance appear to share the same level of texture detail — no object looks blurrier or sharper than its neighbors.</div>
+    </details>
+    <details>
+      <summary>AOV (Arbitrary Output Variable)</summary>
+      <div class="detail-body">Separate render passes (diffuse, specular, shadow, depth, normal, etc.) that allow compositors to have fine-grained control over the final image in post-production. Always render with AOVs for maximum flexibility.</div>
+    </details>
+    <details>
+      <summary>Albedo / Base Color</summary>
+      <div class="detail-body">The inherent color of a surface without any lighting or shadow information baked in. In PBR, this is the purest representation of "what color is this thing?"</div>
+    </details>
+    <details>
+      <summary>Compositing</summary>
+      <div class="detail-body">The process of combining multiple render layers, adjusting color, adding effects, and finalizing the image in software like Nuke, After Effects, or Photoshop. The final stage before delivery.</div>
+    </details>
+    <details>
+      <summary>glTF (GL Transmission Format)</summary>
+      <div class="detail-body">An open standard file format for 3D models optimized for web and real-time applications. Often called "the JPEG of 3D." The binary version (.glb) packages everything into a single file.</div>
+    </details>
+    <details>
+      <summary>SVGO (SVG Optimizer)</summary>
+      <div class="detail-body">A tool for optimizing SVG files by removing unnecessary metadata, simplifying paths, and reducing file size. Run all SVG deliverables through SVGO before handoff.</div>
+    </details>
+  </section>
+
+  <!-- Footer -->
+  <footer style="text-align:center;padding:48px 0 0;border-top:1px solid var(--border);color:var(--text-muted);font-size:.8rem;">
+    <p>Visual Communications Playbook — 3D &amp; Illustration</p>
+    <p style="margin-top:4px;">Last updated: March 2026 · Internal use only</p>
+  </footer>
+
+</main>
+
+<!-- ─── Navigation Active Highlight ──────────────────── -->
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('.section, .hero');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const id = entry.target.id;
+        const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+
+  // Close mobile sidebar on link click
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>

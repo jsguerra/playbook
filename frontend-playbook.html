@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frontend Developer Playbook — Standards, patterns, and workflows for React, Next.js, Vite, backend integration, and CI/CD.">
+  <meta name="theme-color" content="#6366f1">
+  <title>Frontend Developer Playbook — Software Engineering Team</title>
+  <link rel="stylesheet" href="frontend-playbook.css">
+</head>
+<body>
+
+<!-- Skip Navigation (WCAG 2.4.1) -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- Mobile Menu Toggle -->
+<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" id="menuToggle">
+  <span aria-hidden="true">☰</span>
+</button>
+
+<!-- ─── Sidebar Navigation ────────────────────────────────────── -->
+<nav class="sidebar" id="sidebar" aria-label="Playbook navigation">
+
+  <div class="sidebar__header">
+    <strong class="sidebar__title">FE Playbook</strong>
+    <span class="sidebar__subtitle">Software Engineering</span>
+  </div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark theme">
+    <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+    <span id="themeLabel">Dark Mode</span>
+  </button>
+
+  <ul class="nav-group">
+    <p class="nav-group__label" id="nav-label-foundation">Foundation</p>
+    <li>
+      <a class="nav-link" href="#intro" aria-current="true">
+        <span class="nav-link__icon" aria-hidden="true">📖</span> Introduction
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#principles">
+        <span class="nav-link__icon" aria-hidden="true">💎</span> Engineering Principles
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#project-structure">
+        <span class="nav-link__icon" aria-hidden="true">📂</span> Project Structure
+      </a>
+    </li>
+  </ul>
+
+  <ul class="nav-group">
+    <p class="nav-group__label" id="nav-label-frontend">Frontend Stack</p>
+    <li>
+      <a class="nav-link" href="#react">
+        <span class="nav-link__icon" aria-hidden="true">⚛️</span> React.js
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#nextjs">
+        <span class="nav-link__icon" aria-hidden="true">▲</span> Next.js
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#vite">
+        <span class="nav-link__icon" aria-hidden="true">⚡</span> Vite
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#typescript">
+        <span class="nav-link__icon" aria-hidden="true">🔷</span> TypeScript
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#styling">
+        <span class="nav-link__icon" aria-hidden="true">🎨</span> Styling &amp; CSS
+      </a>
+    </li>
+  </ul>
+
+  <ul class="nav-group">
+    <p class="nav-group__label" id="nav-label-backend">Backend &amp; Data</p>
+    <li>
+      <a class="nav-link" href="#backend">
+        <span class="nav-link__icon" aria-hidden="true">🖥️</span> Backend Tech
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#api-patterns">
+        <span class="nav-link__icon" aria-hidden="true">🔗</span> API Patterns
+      </a>
+    </li>
+  </ul>
+
+  <ul class="nav-group">
+    <p class="nav-group__label" id="nav-label-quality">Quality &amp; Ops</p>
+    <li>
+      <a class="nav-link" href="#testing">
+        <span class="nav-link__icon" aria-hidden="true">🧪</span> Testing Strategy
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#cicd">
+        <span class="nav-link__icon" aria-hidden="true">🚀</span> CI/CD &amp; Automation
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#performance">
+        <span class="nav-link__icon" aria-hidden="true">⏱️</span> Performance
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#security">
+        <span class="nav-link__icon" aria-hidden="true">🔒</span> Security
+      </a>
+    </li>
+  </ul>
+
+  <ul class="nav-group">
+    <p class="nav-group__label" id="nav-label-process">Process</p>
+    <li>
+      <a class="nav-link" href="#code-review">
+        <span class="nav-link__icon" aria-hidden="true">👁️</span> Code Review
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#git-workflow">
+        <span class="nav-link__icon" aria-hidden="true">🌿</span> Git Workflow
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#pr-checklist">
+        <span class="nav-link__icon" aria-hidden="true">✅</span> PR Checklist
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="#glossary">
+        <span class="nav-link__icon" aria-hidden="true">📚</span> Glossary
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- ─── Main Content ──────────────────────────────────────────── -->
+<main class="main-content" id="main">
+
+  <!-- Hero -->
+  <header class="hero" id="intro">
+    <span class="hero__badge">Software Engineering Team</span>
+    <h1 class="hero__title">
+      Frontend Developer<br>
+      <span class="gradient-text">Playbook</span>
+    </h1>
+    <p class="hero__description">
+      The definitive guide for building modern, performant, and maintainable frontend applications. Covers React, Next.js, Vite, backend integration, CI/CD automation, and the conventions that keep our team shipping with confidence.
+    </p>
+  </header>
+
+  <!-- ================================================================ -->
+  <!-- ENGINEERING PRINCIPLES                                           -->
+  <!-- ================================================================ -->
+  <section class="section" id="principles" aria-labelledby="principles-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--accent" aria-hidden="true">💎</div>
+      <div>
+        <h2 class="section__title" id="principles-title">Engineering Principles</h2>
+        <p class="section__subtitle">The values behind every line of code</p>
+      </div>
+    </div>
+
+    <div class="principles-grid">
+      <article class="principle">
+        <div class="principle__number" aria-hidden="true">01</div>
+        <h3 class="principle__title">Ship Incrementally</h3>
+        <p class="principle__description">Small, reviewable PRs over large feature bombs. Every merge should be deployable.</p>
+      </article>
+      <article class="principle">
+        <div class="principle__number" aria-hidden="true">02</div>
+        <h3 class="principle__title">Type Everything</h3>
+        <p class="principle__description">TypeScript strict mode, no <code>any</code> escape hatches. Types are documentation that compiles.</p>
+      </article>
+      <article class="principle">
+        <div class="principle__number" aria-hidden="true">03</div>
+        <h3 class="principle__title">Test Behavior, Not Implementation</h3>
+        <p class="principle__description">Write tests from the user's perspective. If a refactor breaks tests, the tests were wrong.</p>
+      </article>
+      <article class="principle">
+        <div class="principle__number" aria-hidden="true">04</div>
+        <h3 class="principle__title">Optimize for Deletion</h3>
+        <p class="principle__description">Code should be easy to remove. Loose coupling, clear boundaries, minimal cross-cutting concerns.</p>
+      </article>
+      <article class="principle">
+        <div class="principle__number" aria-hidden="true">05</div>
+        <h3 class="principle__title">Automate the Boring</h3>
+        <p class="principle__description">Linting, formatting, testing, deploys — if a human can forget it, a machine should do it.</p>
+      </article>
+      <article class="principle">
+        <div class="principle__number" aria-hidden="true">06</div>
+        <h3 class="principle__title">Accessible by Default</h3>
+        <p class="principle__description">Semantic HTML first. ARIA only when needed. Keyboard navigation is not optional.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PROJECT STRUCTURE                                                -->
+  <!-- ================================================================ -->
+  <section class="section" id="project-structure" aria-labelledby="project-structure-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--success" aria-hidden="true">📂</div>
+      <div>
+        <h2 class="section__title" id="project-structure-title">Project Structure</h2>
+        <p class="section__subtitle">Canonical folder layout for frontend repos</p>
+      </div>
+    </div>
+
+    <figure class="folder-tree" aria-label="Project folder structure diagram">
+<span class="dir">📁 src/</span>
+  ├── <span class="dir">📁 app/</span>             — Next.js App Router routes &amp; layouts
+  ├── <span class="dir">📁 components/</span>
+  │   ├── <span class="dir">📁 ui/</span>           — Primitive UI components (Button, Input, Modal)
+  │   ├── <span class="dir">📁 features/</span>     — Business-logic-bound components
+  │   └── <span class="dir">📁 layouts/</span>       — Page shells, sidebars, navbars
+  ├── <span class="dir">📁 hooks/</span>            — Custom React hooks
+  ├── <span class="dir">📁 lib/</span>              — Utilities, helpers, third-party wrappers
+  ├── <span class="dir">📁 services/</span>         — API client functions &amp; data fetchers
+  ├── <span class="dir">📁 stores/</span>           — State management (Zustand / Context)
+  ├── <span class="dir">📁 styles/</span>           — Global CSS, design tokens, theme config
+  ├── <span class="dir">📁 types/</span>            — Shared TypeScript type definitions
+  └── <span class="dir">📁 __tests__/</span>        — Integration &amp; E2E test utilities
+<span class="dir">📁 public/</span>                  — Static assets (fonts, images, favicons)
+<span class="file">├── .env.example</span>            — Documented env vars (no secrets)
+<span class="file">├── next.config.ts</span>          — Next.js configuration
+<span class="file">├── vite.config.ts</span>          — Vite configuration (if applicable)
+<span class="file">├── tsconfig.json</span>           — TypeScript configuration
+<span class="file">├── .eslintrc.cjs</span>           — Lint rules
+<span class="file">└── .prettierrc</span>             — Formatting rules
+    </figure>
+
+    <div class="callout callout--tip" role="note">
+      <span class="callout__icon" aria-hidden="true">💡</span>
+      <div class="callout__content">
+        <strong>Colocation Rule</strong>
+        Keep files close to where they're used. A component's tests, styles, and types live next to the component — not in a distant <code>__tests__</code> folder, unless they're shared integration tests.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- REACT.JS                                                        -->
+  <!-- ================================================================ -->
+  <section class="section" id="react" aria-labelledby="react-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--info" aria-hidden="true">⚛️</div>
+      <div>
+        <h2 class="section__title" id="react-title">React.js Standards</h2>
+        <p class="section__subtitle">Component patterns, hooks, and conventions</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="card__tag tag--react">Components</span>
+        <h3 class="card__title">Function Components Only</h3>
+        <p class="card__body">No class components. Use function declarations with explicit return types. Export named — default exports only for pages/routes.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--react">Components</span>
+        <h3 class="card__title">Component File Pattern</h3>
+        <p class="card__body">One component per file. Filename matches component name in PascalCase: <code>UserAvatar.tsx</code>. Colocate <code>UserAvatar.test.tsx</code> and <code>UserAvatar.module.css</code> alongside.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--react">Hooks</span>
+        <h3 class="card__title">Custom Hook Rules</h3>
+        <p class="card__body">Prefix with <code>use</code>. Extract when logic is reused across 2+ components or when a component exceeds ~80 lines. Always return typed objects, not arrays (except for simple toggle patterns).</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--react">State</span>
+        <h3 class="card__title">State Management Tiers</h3>
+        <p class="card__body"><strong>Local:</strong> <code>useState</code> / <code>useReducer</code>. <strong>Shared:</strong> Zustand stores or React Context. <strong>Server:</strong> TanStack Query / SWR. Never duplicate server state in client stores.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--react">Performance</span>
+        <h3 class="card__title">Memoization Policy</h3>
+        <p class="card__body">Don't pre-optimize. Use <code>React.memo</code>, <code>useMemo</code>, and <code>useCallback</code> only when profiling shows a real bottleneck. Premature memoization adds complexity without benefit.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--react">Patterns</span>
+        <h3 class="card__title">Error Boundaries</h3>
+        <p class="card__body">Wrap feature sections in error boundaries. Use <code>react-error-boundary</code> for declarative handling. Provide a meaningful fallback UI — never a white screen.</p>
+      </article>
+    </div>
+
+    <div class="callout callout--info" role="note">
+      <span class="callout__icon" aria-hidden="true">📌</span>
+      <div class="callout__content">
+        <strong>React Server Components</strong>
+        In Next.js App Router, components are server components by default. Only add <code>"use client"</code> when the component needs interactivity (event handlers, hooks, browser APIs). Push client boundaries as low in the tree as possible.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- NEXT.JS                                                         -->
+  <!-- ================================================================ -->
+  <section class="section" id="nextjs" aria-labelledby="nextjs-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--accent" aria-hidden="true">▲</div>
+      <div>
+        <h2 class="section__title" id="nextjs-title">Next.js Conventions</h2>
+        <p class="section__subtitle">App Router, data fetching, and deployment patterns</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="card__tag tag--next">Routing</span>
+        <h3 class="card__title">App Router First</h3>
+        <p class="card__body">Use the App Router (<code>app/</code> directory) for all new work. Pages Router is legacy — migrate when touching old code. Leverage <code>layout.tsx</code>, <code>loading.tsx</code>, and <code>error.tsx</code> conventions.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--next">Data</span>
+        <h3 class="card__title">Data Fetching</h3>
+        <p class="card__body"><strong>Server:</strong> <code>fetch()</code> in server components with revalidation config. <strong>Client:</strong> TanStack Query for mutations and real-time data. Use <code>generateStaticParams</code> for static pages.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--next">Data</span>
+        <h3 class="card__title">Server Actions</h3>
+        <p class="card__body">Use Server Actions for form submissions and mutations. Define with <code>"use server"</code>. Validate inputs with Zod. Return typed result objects — never throw from actions.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--next">Rendering</span>
+        <h3 class="card__title">Rendering Strategies</h3>
+        <p class="card__body"><strong>Static (SSG):</strong> marketing, docs, blog. <strong>ISR:</strong> content that updates hourly/daily. <strong>SSR:</strong> personalized or real-time pages. <strong>CSR:</strong> dashboards and heavy interactive UIs behind auth.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--next">Middleware</span>
+        <h3 class="card__title">Middleware Guidelines</h3>
+        <p class="card__body">Use for auth redirects, geo-routing, and header manipulation. Keep middleware lean — no heavy computation. Runs at the edge, so Node.js APIs are limited.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--next">SEO</span>
+        <h3 class="card__title">Metadata API</h3>
+        <p class="card__body">Use the <code>metadata</code> export or <code>generateMetadata()</code> for dynamic pages. Always include title, description, and Open Graph tags. Use <code>sitemap.ts</code> and <code>robots.ts</code> for crawlers.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- VITE                                                            -->
+  <!-- ================================================================ -->
+  <section class="section" id="vite" aria-labelledby="vite-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--accent" aria-hidden="true">⚡</div>
+      <div>
+        <h2 class="section__title" id="vite-title">Vite Configuration</h2>
+        <p class="section__subtitle">Build tooling for non-Next.js projects</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="card__tag tag--vite">Setup</span>
+        <h3 class="card__title">When to Use Vite</h3>
+        <p class="card__body">SPAs, internal tools, dashboards, library development, and any project that doesn't need SSR/SSG. Pair with <code>react-router</code> for client-side routing.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--vite">Config</span>
+        <h3 class="card__title">Standard Plugins</h3>
+        <p class="card__body"><code>@vitejs/plugin-react-swc</code> (fast refresh + SWC transpilation). <code>vite-plugin-checker</code> for in-editor TypeScript errors. <code>vite-plugin-svgr</code> for SVG-as-component imports.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--vite">Build</span>
+        <h3 class="card__title">Build Optimization</h3>
+        <p class="card__body">Enable code-splitting via dynamic <code>import()</code>. Set <code>build.target: 'es2022'</code>. Configure <code>manualChunks</code> for vendor splitting. Analyze bundles with <code>rollup-plugin-visualizer</code>.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--vite">Config</span>
+        <h3 class="card__title">Environment Variables</h3>
+        <p class="card__body">Prefix with <code>VITE_</code> for client-exposed vars. Use <code>.env.local</code> for secrets (gitignored). Validate env at boot with a Zod schema in <code>lib/env.ts</code>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- TYPESCRIPT                                                      -->
+  <!-- ================================================================ -->
+  <section class="section" id="typescript" aria-labelledby="typescript-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--info" aria-hidden="true">🔷</div>
+      <div>
+        <h2 class="section__title" id="typescript-title">TypeScript Standards</h2>
+        <p class="section__subtitle">Strict typing as a team superpower</p>
+      </div>
+    </div>
+
+    <div class="dos-donts">
+      <div class="do-col">
+        <h3>✅ Do</h3>
+        <ul>
+          <li>Enable <code>strict: true</code> in tsconfig with no exceptions</li>
+          <li>Use <code>interface</code> for object shapes, <code>type</code> for unions and intersections</li>
+          <li>Define shared types in <code>src/types/</code>, colocate component-specific types</li>
+          <li>Use Zod for runtime validation at system boundaries (APIs, forms, env vars)</li>
+          <li>Prefer <code>unknown</code> over <code>any</code> for truly dynamic data</li>
+          <li>Use <code>as const</code> and <code>satisfies</code> for narrow, safe typing</li>
+          <li>Export return types from hooks and API functions explicitly</li>
+        </ul>
+      </div>
+      <div class="dont-col">
+        <h3>🚫 Don't</h3>
+        <ul>
+          <li>Use <code>any</code> — ever. If you think you need it, you probably need a generic.</li>
+          <li>Use <code>@ts-ignore</code> — use <code>@ts-expect-error</code> with a comment if truly unavoidable</li>
+          <li>Create god-types that try to describe everything at once</li>
+          <li>Use <code>enum</code> — prefer <code>as const</code> objects or union types</li>
+          <li>Put type assertions (<code>as T</code>) inside business logic — validate instead</li>
+          <li>Over-use generics to the point of unreadability; simple beats clever</li>
+          <li>Duplicate types that can be inferred from a Zod schema or API response</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout--tip" role="note">
+      <span class="callout__icon" aria-hidden="true">🧰</span>
+      <div class="callout__content">
+        <strong>Shared tsconfig</strong>
+        Extend from a shared base config (<code>@company/tsconfig</code>) published as an internal package. Override paths and output settings per-project only.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- STYLING & CSS                                                   -->
+  <!-- ================================================================ -->
+  <section class="section" id="styling" aria-labelledby="styling-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--accent" aria-hidden="true">🎨</div>
+      <div>
+        <h2 class="section__title" id="styling-title">Styling &amp; CSS</h2>
+        <p class="section__subtitle">Approaches, tokens, and accessibility</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="card__tag tag--general">Strategy</span>
+        <h3 class="card__title">Recommended Stack</h3>
+        <p class="card__body"><strong>Primary:</strong> Tailwind CSS for utility-first development. <strong>Alternate:</strong> CSS Modules for component-scoped styles. <strong>Tokens:</strong> CSS custom properties for theming. Never use inline styles for anything other than dynamic values.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--general">Tokens</span>
+        <h3 class="card__title">Design Tokens</h3>
+        <p class="card__body">All colors, spacing, radii, and typography live as CSS custom properties on <code>:root</code>. Dark mode swaps values via <code>[data-theme="dark"]</code>. Never hardcode hex values in components.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--general">A11y</span>
+        <h3 class="card__title">Color Contrast</h3>
+        <p class="card__body">WCAG AA minimum: <strong>4.5:1</strong> for normal text, <strong>3:1</strong> for large text. Test both light and dark themes. Use automated contrast checking in CI (<code>axe-core</code>).</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--general">Responsive</span>
+        <h3 class="card__title">Breakpoint System</h3>
+        <p class="card__body"><strong>sm:</strong> 640px · <strong>md:</strong> 768px · <strong>lg:</strong> 1024px · <strong>xl:</strong> 1280px · <strong>2xl:</strong> 1536px. Mobile-first: base styles are mobile, media queries add complexity upward.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- BACKEND TECH                                                    -->
+  <!-- ================================================================ -->
+  <section class="section" id="backend" aria-labelledby="backend-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--success" aria-hidden="true">🖥️</div>
+      <div>
+        <h2 class="section__title" id="backend-title">Backend Technologies</h2>
+        <p class="section__subtitle">Server runtime, databases, and infrastructure the frontend team interfaces with</p>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid--2col">
+      <article class="card">
+        <span class="card__tag tag--node">Runtime</span>
+        <h3 class="card__title">Node.js</h3>
+        <p class="card__body">
+          <strong>Version:</strong> LTS (currently 22.x). Pin via <code>.nvmrc</code> or <code>.tool-versions</code>.<br>
+          <strong>Framework:</strong> Express.js for REST APIs, Fastify for performance-critical services, or Hono for edge runtimes.<br>
+          <strong>Package Manager:</strong> pnpm (workspace-aware, strict by default). Lock version in <code>packageManager</code> field.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--node">Database</span>
+        <h3 class="card__title">Data Layer</h3>
+        <p class="card__body">
+          <strong>ORM:</strong> Prisma for relational data (PostgreSQL). Drizzle ORM for edge-compatible, lightweight needs.<br>
+          <strong>Cache:</strong> Redis via Upstash for serverless, self-hosted Redis for dedicated infra.<br>
+          <strong>Realtime:</strong> WebSocket via Socket.io or Ably for managed. Supabase Realtime for Postgres-backed subscriptions.
+        </p>
+      </article>
+    </div>
+
+    <div class="table-wrap" style="margin-top: 20px;">
+      <table>
+        <caption class="sr-only">Backend service categories and recommended technologies</caption>
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Technology</th>
+            <th scope="col">Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Auth</strong></td>
+            <td>NextAuth.js / Clerk / Auth0</td>
+            <td>SSO, OAuth 2.0, session management</td>
+          </tr>
+          <tr>
+            <td><strong>Email</strong></td>
+            <td>Resend / SendGrid</td>
+            <td>Transactional emails, templates</td>
+          </tr>
+          <tr>
+            <td><strong>File Storage</strong></td>
+            <td>S3 / Cloudflare R2 / Vercel Blob</td>
+            <td>User uploads, generated assets</td>
+          </tr>
+          <tr>
+            <td><strong>Search</strong></td>
+            <td>Algolia / Meilisearch / Typesense</td>
+            <td>Full-text search, faceted filtering</td>
+          </tr>
+          <tr>
+            <td><strong>Queues</strong></td>
+            <td>BullMQ / Inngest / Trigger.dev</td>
+            <td>Background jobs, scheduled tasks</td>
+          </tr>
+          <tr>
+            <td><strong>Monitoring</strong></td>
+            <td>Sentry / Datadog / Axiom</td>
+            <td>Error tracking, APM, logging</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- API PATTERNS                                                    -->
+  <!-- ================================================================ -->
+  <section class="section" id="api-patterns" aria-labelledby="api-patterns-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--info" aria-hidden="true">🔗</div>
+      <div>
+        <h2 class="section__title" id="api-patterns-title">API Patterns</h2>
+        <p class="section__subtitle">How we design and consume APIs</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="card__tag tag--general">REST</span>
+        <h3 class="card__title">REST Conventions</h3>
+        <p class="card__body">
+          Resource-oriented URLs: <code>/api/v1/users/:id</code>. Use proper HTTP methods (GET, POST, PUT, PATCH, DELETE). Return consistent response envelopes: <code>{ data, error, meta }</code>.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--general">tRPC</span>
+        <h3 class="card__title">tRPC for Full-Stack TS</h3>
+        <p class="card__body">
+          Use tRPC when frontend and backend are in the same TypeScript monorepo. End-to-end type safety with zero code generation. Pair with Zod for input validation.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--general">GraphQL</span>
+        <h3 class="card__title">GraphQL Guidelines</h3>
+        <p class="card__body">
+          GraphQL when the frontend needs flexible, schema-driven queries across complex data graphs. Use <code>graphql-codegen</code> for typed queries. Avoid over-fetching with proper fragment composition.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--general">Client</span>
+        <h3 class="card__title">API Client Layer</h3>
+        <p class="card__body">
+          Centralize all fetch logic in <code>src/services/</code>. Use a typed client wrapper (e.g., <code>ky</code>, native <code>fetch</code> + Zod). Add automatic retry, timeout, and request deduplication via TanStack Query.
+        </p>
+      </article>
+    </div>
+
+    <div class="callout callout--warning" role="note">
+      <span class="callout__icon" aria-hidden="true">⚠️</span>
+      <div class="callout__content">
+        <strong>Never Trust the Client</strong>
+        All input validation must be duplicated on the server, regardless of client-side checks. Use Zod schemas shared between frontend and backend to maintain consistency.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- TESTING                                                         -->
+  <!-- ================================================================ -->
+  <section class="section" id="testing" aria-labelledby="testing-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--success" aria-hidden="true">🧪</div>
+      <div>
+        <h2 class="section__title" id="testing-title">Testing Strategy</h2>
+        <p class="section__subtitle">What to test, how to test, and the testing pyramid</p>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom: 20px;">
+      <table>
+        <caption class="sr-only">Testing layer breakdown with tools and coverage targets</caption>
+        <thead>
+          <tr>
+            <th scope="col">Layer</th>
+            <th scope="col">Tool</th>
+            <th scope="col">What It Covers</th>
+            <th scope="col">Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Unit</strong></td>
+            <td>Vitest</td>
+            <td>Pure functions, hooks, utilities, stores</td>
+            <td>80%+ coverage</td>
+          </tr>
+          <tr>
+            <td><strong>Component</strong></td>
+            <td>Testing Library + Vitest</td>
+            <td>Render output, user interactions, accessibility</td>
+            <td>All interactive components</td>
+          </tr>
+          <tr>
+            <td><strong>Integration</strong></td>
+            <td>Testing Library + MSW</td>
+            <td>Feature flows with mocked API responses</td>
+            <td>Critical user paths</td>
+          </tr>
+          <tr>
+            <td><strong>E2E</strong></td>
+            <td>Playwright</td>
+            <td>Full browser flows, cross-browser, visual regression</td>
+            <td>Smoke tests + top 10 user journeys</td>
+          </tr>
+          <tr>
+            <td><strong>Accessibility</strong></td>
+            <td>axe-core + Playwright</td>
+            <td>WCAG violations, keyboard navigation, screen reader</td>
+            <td>Zero critical violations</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout--info" role="note">
+      <span class="callout__icon" aria-hidden="true">📐</span>
+      <div class="callout__content">
+        <strong>Testing Library Principle</strong>
+        <em>"The more your tests resemble the way your software is used, the more confidence they can give you."</em> Query by role, label, and text — never by test ID unless absolutely necessary.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- CI/CD & AUTOMATION                                              -->
+  <!-- ================================================================ -->
+  <section class="section" id="cicd" aria-labelledby="cicd-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--warning" aria-hidden="true">🚀</div>
+      <div>
+        <h2 class="section__title" id="cicd-title">CI/CD &amp; Automation</h2>
+        <p class="section__subtitle">Pipelines, deployment, and automated quality gates</p>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">Pipeline Flow</h3>
+    <figure class="flow" aria-label="CI/CD pipeline stages from push to production deploy">
+      <div class="flow__step">📥 Push</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">🔍 Lint + Format</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">🔷 Type Check</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">🧪 Unit Tests</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">🏗️ Build</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">🎭 E2E Tests</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">👀 Preview Deploy</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">✅ Prod Deploy</div>
+    </figure>
+
+    <div class="card-grid" style="margin-top: 24px;">
+      <article class="card">
+        <span class="card__tag tag--ci">CI</span>
+        <h3 class="card__title">GitHub Actions</h3>
+        <p class="card__body">
+          Primary CI platform. Use reusable workflows and composite actions from <code>.github/actions/</code>. Pin action versions by SHA, not tags. Cache <code>node_modules</code> and <code>.next/cache</code>.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--ci">CI</span>
+        <h3 class="card__title">Quality Gates</h3>
+        <p class="card__body">
+          All of these must pass before merge:<br>
+          <strong>1.</strong> ESLint (zero warnings) · <strong>2.</strong> Prettier check · <strong>3.</strong> <code>tsc --noEmit</code> · <strong>4.</strong> Vitest (80%+ coverage) · <strong>5.</strong> Playwright smoke tests · <strong>6.</strong> Bundle size check
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--ci">CD</span>
+        <h3 class="card__title">Deployment Strategy</h3>
+        <p class="card__body">
+          <strong>Preview:</strong> Every PR gets an auto-deployed preview URL (Vercel / Netlify).<br>
+          <strong>Staging:</strong> <code>main</code> branch auto-deploys to staging.<br>
+          <strong>Production:</strong> Git tag (<code>v*</code>) or manual workflow dispatch triggers production deploy with rollback capability.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--ci">Automation</span>
+        <h3 class="card__title">Automated Tasks</h3>
+        <p class="card__body">
+          <strong>Dependabot / Renovate:</strong> Weekly dependency updates, auto-merge for patch versions.<br>
+          <strong>Changesets:</strong> Version management &amp; changelogs for libraries.<br>
+          <strong>Lighthouse CI:</strong> Performance regression tracking on every PR.
+        </p>
+      </article>
+    </div>
+
+    <h3 class="sub-heading">Sample GitHub Actions Workflow</h3>
+    <section class="code-block" aria-label="GitHub Actions YAML configuration example">
+<span class="comment"># .github/workflows/ci.yml</span>
+<span class="keyword">name:</span> CI
+<span class="keyword">on:</span> [push, pull_request]
+<span class="keyword">jobs:</span>
+  <span class="fn">quality:</span>
+    <span class="keyword">runs-on:</span> ubuntu-latest
+    <span class="keyword">steps:</span>
+      - <span class="keyword">uses:</span> actions/checkout@v4
+      - <span class="keyword">uses:</span> pnpm/action-setup@v4
+      - <span class="keyword">uses:</span> actions/setup-node@v4
+        <span class="keyword">with:</span>
+          <span class="keyword">node-version-file:</span> <span class="string">'.nvmrc'</span>
+          <span class="keyword">cache:</span> <span class="string">'pnpm'</span>
+      - <span class="keyword">run:</span> pnpm install --frozen-lockfile
+      - <span class="keyword">run:</span> pnpm lint
+      - <span class="keyword">run:</span> pnpm typecheck
+      - <span class="keyword">run:</span> pnpm test --coverage
+      - <span class="keyword">run:</span> pnpm build
+      - <span class="keyword">run:</span> pnpm exec playwright install --with-deps
+      - <span class="keyword">run:</span> pnpm test:e2e
+    </section>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PERFORMANCE                                                     -->
+  <!-- ================================================================ -->
+  <section class="section" id="performance" aria-labelledby="performance-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--warning" aria-hidden="true">⏱️</div>
+      <div>
+        <h2 class="section__title" id="performance-title">Performance Budgets</h2>
+        <p class="section__subtitle">Measurable targets for every deploy</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Core Web Vitals and performance budget targets</caption>
+        <thead>
+          <tr>
+            <th scope="col">Metric</th>
+            <th scope="col">Target</th>
+            <th scope="col">Tool</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>LCP</strong></td>
+            <td>&lt; 2.5s</td>
+            <td>Lighthouse CI</td>
+            <td>Largest Contentful Paint — preload hero images, optimize fonts</td>
+          </tr>
+          <tr>
+            <td><strong>INP</strong></td>
+            <td>&lt; 200ms</td>
+            <td>Web Vitals / CrUX</td>
+            <td>Interaction to Next Paint — keep main thread free, use transitions</td>
+          </tr>
+          <tr>
+            <td><strong>CLS</strong></td>
+            <td>&lt; 0.1</td>
+            <td>Lighthouse CI</td>
+            <td>Cumulative Layout Shift — set explicit dimensions on images/embeds</td>
+          </tr>
+          <tr>
+            <td><strong>JS Bundle (initial)</strong></td>
+            <td>&lt; 150 KB gzipped</td>
+            <td>Bundlesize / size-limit</td>
+            <td>Code-split aggressively. Lazy-load routes and heavy dependencies.</td>
+          </tr>
+          <tr>
+            <td><strong>TTI</strong></td>
+            <td>&lt; 3.5s on 4G</td>
+            <td>Lighthouse</td>
+            <td>Time to Interactive — test on throttled network, not just WiFi</td>
+          </tr>
+          <tr>
+            <td><strong>Lighthouse Score</strong></td>
+            <td>&ge; 90 (all categories)</td>
+            <td>Lighthouse CI</td>
+            <td>Performance, Accessibility, Best Practices, SEO</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout--tip" role="note">
+      <span class="callout__icon" aria-hidden="true">🧩</span>
+      <div class="callout__content">
+        <strong>Lazy Loading Pattern</strong>
+        Use <code>React.lazy()</code> + <code>Suspense</code> for route-level code splitting. For component-level, use <code>next/dynamic</code> with <code>ssr: false</code> for client-only heavy widgets (charts, editors, maps).
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- SECURITY                                                        -->
+  <!-- ================================================================ -->
+  <section class="section" id="security" aria-labelledby="security-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--danger" aria-hidden="true">🔒</div>
+      <div>
+        <h2 class="section__title" id="security-title">Security Practices</h2>
+        <p class="section__subtitle">Frontend-specific security checklist</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="card__tag tag--security">XSS</span>
+        <h3 class="card__title">Cross-Site Scripting</h3>
+        <p class="card__body">React escapes by default — never bypass with <code>dangerouslySetInnerHTML</code> unless sanitized with DOMPurify first. Set <code>Content-Security-Policy</code> headers to block inline scripts.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--security">Auth</span>
+        <h3 class="card__title">Authentication Tokens</h3>
+        <p class="card__body">Store tokens in <strong>httpOnly, Secure, SameSite=Lax</strong> cookies — never in localStorage. Use short-lived access tokens + refresh token rotation. Verify tokens server-side on every request.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--security">Deps</span>
+        <h3 class="card__title">Dependency Auditing</h3>
+        <p class="card__body">Run <code>pnpm audit</code> in CI. Block merges with critical/high vulnerabilities. Use Socket.dev or Snyk for supply chain monitoring. Review new dependencies before installing.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--security">Secrets</span>
+        <h3 class="card__title">Environment Secrets</h3>
+        <p class="card__body">Never expose server secrets to the client bundle. Use <code>NEXT_PUBLIC_</code> / <code>VITE_</code> prefixes intentionally. Audit builds with <code>grep</code> to catch leaked secrets. Rotate keys quarterly.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- CODE REVIEW                                                     -->
+  <!-- ================================================================ -->
+  <section class="section" id="code-review" aria-labelledby="code-review-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--accent" aria-hidden="true">👁️</div>
+      <div>
+        <h2 class="section__title" id="code-review-title">Code Review Guidelines</h2>
+        <p class="section__subtitle">How we give and receive constructive feedback</p>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid--2col">
+      <article class="card">
+        <span class="card__tag tag--process">Reviewing</span>
+        <h3 class="card__title">For Reviewers</h3>
+        <div class="card__body">
+          <ul style="list-style: none; line-height: 2.2;">
+            <li><strong>1.</strong> Pull and run locally for non-trivial changes</li>
+            <li><strong>2.</strong> Check: readability, correctness, performance, security, accessibility</li>
+            <li><strong>3.</strong> Prefix comments: <code>nit:</code> (optional), <code>suggestion:</code> (improvement), <code>blocker:</code> (must fix)</li>
+            <li><strong>4.</strong> Ask questions rather than make assumptions</li>
+            <li><strong>5.</strong> Approve explicitly — no silent approvals</li>
+            <li><strong>6.</strong> Respond within 4 business hours (SLA)</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <span class="card__tag tag--process">Authoring</span>
+        <h3 class="card__title">For Authors</h3>
+        <div class="card__body">
+          <ul style="list-style: none; line-height: 2.2;">
+            <li><strong>1.</strong> Self-review before requesting review</li>
+            <li><strong>2.</strong> Write a clear PR description: <em>What</em>, <em>Why</em>, <em>How</em>, <em>Screenshots</em></li>
+            <li><strong>3.</strong> Keep PRs under 400 lines of diff (split if larger)</li>
+            <li><strong>4.</strong> Respond to every comment — resolve or discuss</li>
+            <li><strong>5.</strong> Squash-merge with a conventional commit message</li>
+            <li><strong>6.</strong> Don't take feedback personally — the code is the subject</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- GIT WORKFLOW                                                    -->
+  <!-- ================================================================ -->
+  <section class="section" id="git-workflow" aria-labelledby="git-workflow-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--success" aria-hidden="true">🌿</div>
+      <div>
+        <h2 class="section__title" id="git-workflow-title">Git Workflow</h2>
+        <p class="section__subtitle">Branching, commits, and release conventions</p>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">Branch Strategy</h3>
+    <figure class="flow" aria-label="Git branching flow from feature to main">
+      <div class="flow__step">feature/JIRA-123-add-widget</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">PR + Review</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">main (staging)</div>
+      <span class="flow__arrow" aria-hidden="true">→</span>
+      <div class="flow__step">Tag v1.2.3 → Prod</div>
+    </figure>
+
+    <h3 class="sub-heading">Branch Naming</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Git branch naming convention examples</caption>
+        <thead>
+          <tr>
+            <th scope="col">Prefix</th>
+            <th scope="col">Purpose</th>
+            <th scope="col">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>feature/</code></td>
+            <td>New feature development</td>
+            <td><code>feature/PROJ-42-user-profile</code></td>
+          </tr>
+          <tr>
+            <td><code>fix/</code></td>
+            <td>Bug fix</td>
+            <td><code>fix/PROJ-58-login-redirect</code></td>
+          </tr>
+          <tr>
+            <td><code>chore/</code></td>
+            <td>Tooling, deps, config</td>
+            <td><code>chore/upgrade-next-15</code></td>
+          </tr>
+          <tr>
+            <td><code>hotfix/</code></td>
+            <td>Emergency production fix</td>
+            <td><code>hotfix/PROJ-99-payment-crash</code></td>
+          </tr>
+          <tr>
+            <td><code>docs/</code></td>
+            <td>Documentation only</td>
+            <td><code>docs/update-readme</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-heading">Commit Convention</h3>
+    <section class="code-block" aria-label="Conventional commit format example">
+<span class="comment"># Conventional Commits — used for automated changelogs</span>
+<span class="keyword">feat</span>(auth): add Google OAuth login flow
+<span class="keyword">fix</span>(cart): resolve quantity not updating on mobile
+<span class="keyword">chore</span>(deps): upgrade TanStack Query to v5.20
+<span class="keyword">docs</span>(readme): add local development setup instructions
+<span class="keyword">refactor</span>(api): extract shared fetch wrapper to lib/
+<span class="keyword">test</span>(checkout): add E2E tests for payment flow
+<span class="keyword">perf</span>(images): convert hero images to WebP with lazy loading
+
+<span class="comment"># Breaking changes</span>
+<span class="keyword">feat</span>(api)!: change response format to envelope pattern
+    </section>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- PR CHECKLIST                                                    -->
+  <!-- ================================================================ -->
+  <section class="section" id="pr-checklist" aria-labelledby="pr-checklist-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--success" aria-hidden="true">✅</div>
+      <div>
+        <h2 class="section__title" id="pr-checklist-title">Pull Request Checklist</h2>
+        <p class="section__subtitle">Verify before requesting review — click items to check off</p>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">Code Quality</h3>
+    <fieldset class="checklist" aria-label="Code quality checklist">
+      <legend class="sr-only">Code quality checklist</legend>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>TypeScript strict — no <code>any</code>, no <code>@ts-ignore</code></span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>ESLint passes with zero warnings</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Prettier formatted (run <code>pnpm format</code>)</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>No <code>console.log</code> or <code>debugger</code> statements</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>No hardcoded strings — use constants or i18n keys</span>
+      </label>
+    </fieldset>
+
+    <h3 class="sub-heading">Testing</h3>
+    <fieldset class="checklist" aria-label="Testing checklist">
+      <legend class="sr-only">Testing checklist</legend>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>New logic has unit tests</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>New UI components have component tests (Testing Library)</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Critical paths have E2E coverage (Playwright)</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Tests pass locally and in CI</span>
+      </label>
+    </fieldset>
+
+    <h3 class="sub-heading">Accessibility</h3>
+    <fieldset class="checklist" aria-label="Accessibility checklist">
+      <legend class="sr-only">Accessibility checklist</legend>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Semantic HTML elements used (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>)</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Interactive elements are keyboard accessible</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Images have alt text; decorative images are <code>aria-hidden</code></span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Color contrast meets WCAG AA (4.5:1)</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Focus indicators visible on all interactive elements</span>
+      </label>
+    </fieldset>
+
+    <h3 class="sub-heading">Deployment</h3>
+    <fieldset class="checklist" aria-label="Deployment checklist">
+      <legend class="sr-only">Deployment checklist</legend>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Preview deployment works correctly</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>No new environment variables needed (or documented in <code>.env.example</code>)</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>Bundle size within budget (&lt; 150 KB gzipped initial)</span>
+      </label>
+      <label class="checklist__item">
+        <input class="checklist__box" type="checkbox">
+        <span>No breaking API changes without a migration plan</span>
+      </label>
+    </fieldset>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- GLOSSARY                                                        -->
+  <!-- ================================================================ -->
+  <section class="section" id="glossary" aria-labelledby="glossary-title">
+    <div class="section__header">
+      <div class="section__icon section__icon--accent" aria-hidden="true">📚</div>
+      <div>
+        <h2 class="section__title" id="glossary-title">Glossary</h2>
+        <p class="section__subtitle">Shared terminology across the team</p>
+      </div>
+    </div>
+
+    <details class="accordion">
+      <summary class="accordion__trigger">SSR (Server-Side Rendering)</summary>
+      <div class="accordion__body">HTML is generated on the server for each request. Provides fast initial paint and SEO benefits. In Next.js, this is the default behavior for server components in the App Router. Use for personalized or dynamic pages.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">SSG (Static Site Generation)</summary>
+      <div class="accordion__body">Pages are pre-built at build time as static HTML. Fastest possible delivery via CDN. Ideal for marketing pages, blog posts, and documentation that doesn't change per-request.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">ISR (Incremental Static Regeneration)</summary>
+      <div class="accordion__body">A Next.js feature that combines SSG with on-demand revalidation. Pages are statically generated but can be refreshed at specified intervals or on-demand via <code>revalidateTag()</code> / <code>revalidatePath()</code>.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">RSC (React Server Components)</summary>
+      <div class="accordion__body">Components that execute only on the server, never shipping JavaScript to the client. Can directly access databases and filesystems. Reduce client bundle size dramatically. Marked by absence of <code>"use client"</code> directive.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">HMR (Hot Module Replacement)</summary>
+      <div class="accordion__body">Development feature that injects updated modules into the running application without a full page reload. Vite provides near-instant HMR via native ES modules. Preserves component state during development.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">Tree Shaking</summary>
+      <div class="accordion__body">A dead-code elimination technique that removes unused exports from the final bundle. Enabled by ES module syntax (<code>import</code>/<code>export</code>). Avoid <code>require()</code> and barrel <code>index.ts</code> files that defeat tree shaking.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">Core Web Vitals</summary>
+      <div class="accordion__body">Google's metrics for real-world user experience: <strong>LCP</strong> (loading), <strong>INP</strong> (interactivity), and <strong>CLS</strong> (visual stability). Measured in the field via Chrome UX Report (CrUX) and in the lab via Lighthouse. Directly impacts SEO ranking.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">MSW (Mock Service Worker)</summary>
+      <div class="accordion__body">A library that intercepts network requests at the service worker level, allowing you to mock API responses in tests and development without changing application code. Works in both browser and Node environments.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">Conventional Commits</summary>
+      <div class="accordion__body">A commit message convention that structures messages as <code>type(scope): description</code>. Enables automated changelog generation, semantic versioning, and clear git history. Enforced via <code>commitlint</code> and Husky hooks.</div>
+    </details>
+    <details class="accordion">
+      <summary class="accordion__trigger">Monorepo</summary>
+      <div class="accordion__body">A single repository containing multiple packages or applications. Managed with tools like Turborepo, Nx, or pnpm workspaces. Enables code sharing, atomic commits across packages, and unified CI/CD pipelines.</div>
+    </details>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <p>Frontend Developer Playbook — Software Engineering Team</p>
+    <p>Last updated: March 2026 · Internal use only</p>
+  </footer>
+
+</main>
+
+<!-- Visually hidden utility class for screen readers (WCAG) -->
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script>
+  // ── Theme Toggle ──────────────────────────────────────────────
+  const themeToggle = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+  const themeIcon = themeToggle.querySelector('.theme-toggle__icon');
+  const root = document.documentElement;
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    localStorage.setItem('fe-playbook-theme', theme);
+    if (theme === 'dark') {
+      themeIcon.textContent = '☀️';
+      themeLabel.textContent = 'Light Mode';
+      themeToggle.setAttribute('aria-label', 'Switch to light theme');
+    } else {
+      themeIcon.textContent = '🌙';
+      themeLabel.textContent = 'Dark Mode';
+      themeToggle.setAttribute('aria-label', 'Switch to dark theme');
+    }
+  }
+
+  // Load saved preference or respect system preference
+  const saved = localStorage.getItem('fe-playbook-theme');
+  if (saved) {
+    setTheme(saved);
+  } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+    setTheme('dark');
+  }
+
+  themeToggle.addEventListener('click', function () {
+    const current = root.dataset.theme;
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // ── Mobile Sidebar Toggle ────────────────────────────────────
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+
+  menuToggle.addEventListener('click', function () {
+    const isOpen = sidebar.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  });
+
+  // Close sidebar on nav link click (mobile)
+  sidebar.querySelectorAll('.nav-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      sidebar.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ── Active Nav Highlight on Scroll ───────────────────────────
+  const sections = document.querySelectorAll('.section, .hero');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        navLinks.forEach(function (link) {
+          link.removeAttribute('aria-current');
+        });
+        var id = entry.target.id;
+        var activeLink = sidebar.querySelector('.nav-link[href="#' + id + '"]');
+        if (activeLink) {
+          activeLink.setAttribute('aria-current', 'true');
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(function (section) {
+    observer.observe(section);
+  });
+</script>
+
+</body>
+</html>
